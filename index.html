@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini E-Commerce Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Mini E-Commerce Store</h1>
+    <div class="header-buttons">
+      <!-- ✅ Corrected IDs -->
+      <button id="cart-btn">🛒 Cart (<span id="cart-count">0</span>)</button>
+      <button id="dark-mode-btn">🌙 Toggle Dark Mode</button>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Welcome to Your Mini Store</h2>
+      <p>Shop the best electronics, fashion, and books at affordable prices.</p>
+      <button class="shop-now">Shop Now</button>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters">
+    <label>Filter by Category:
+      <select id="categoryFilter" onchange="filterCategory(this.value)">
+        <option value="all">All</option>
+        <option value="electronics">Electronics</option>
+        <option value="fashion">Fashion</option>
+        <option value="books">Books</option>
+      </select>
+    </label>
+    <label>Sort by:
+      <select id="sortFilter" onchange="sortProducts(this.value)">
+        <option value="default">Default</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+      </select>
+    </label>
+  </section>
+
+  <!-- Product List -->
+  <main id="product-list"></main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Sindhu Hiremath | Mini E-Commerce Store</p>
+  </footer>
+
+  <!-- ✅ Cart Modal -->
+  <div id="cart-modal" class="modal">
+    <div class="modal-content">
+      <span id="close-cart" class="close">&times;</span>
+      <h2>Your Cart</h2>
+      <ul id="cart-items"></ul>
+      <p id="cart-total">Total: ₹0</p>
+
+      <div class="cart-buttons">
+        <button onclick="cart = []; updateCart();">Clear Cart</button>
+        <button onclick="checkout()">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
